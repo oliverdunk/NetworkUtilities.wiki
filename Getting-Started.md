@@ -6,7 +6,7 @@ To begin your plugin, setup a basic Bukkit project. Ensure your Main class exten
 It'll look a little bit like this:
 
 ```
-#!java
+
 public class Test extends JavaPlugin {
 
     public void onEnable(){
@@ -19,7 +19,6 @@ Next, add Network Utilities to your classpath. You can find the latest download 
 Let's start really simple. To send a message through the Library, use the following:
 
 ```
-#!java
 NetworkUtilities.log("YOUR MESSAGE");
 ```
 This will output the message specified to the console via the library.
@@ -30,23 +29,19 @@ A big part of NetworkUtilities is the PermissionSet system. This is a set of chi
 Let's create a StringPermissionSet (just like .hasPermission()), that will only allow players with a permission node access:
 
 ```
-#!java
 PermissionSet set = new StringPermissionSet("your.permission.here");
 
 ```
 Then, let's register an event with this. This means only players with "your.permission.here" can be part of the event without it being cancelled.
 
 ```
-#!java
 this.getServer().getPluginManager().registerEvents(new BlockBreakHandler(set), this);
 
 ```
 You can also easily change the EventPriority just like in Bukkit:
 ```
-#!java
 this.getServer().getPluginManager().registerEvents
 (new BlockBreakHandler(set, EventPriority.NORMAL), this);
-
 ```
 
 # Commands #
@@ -54,14 +49,11 @@ The NetworkUtilities command system is super easy too! Let's say we want to make
 Firstly, we need to create a CommandManager (I recommend one of these per plugin):
 
 ```
-#!java
 CommandManager manager = new CommandManager(this);
-
 ```
 We also need to tell the manager to check our class for commands. Do this with the following:
 
 ```
-#!java
 manager.registerCommands(this.getClass());
 ```
 You could use any class here. In future, I'd suggest making an individual commands class.
@@ -69,7 +61,6 @@ You could use any class here. In future, I'd suggest making an individual comman
 Now, we just need to make the command.
 
 ```
-#!java
 @Command(command = "feed")
 public static void feed(Player player, List<String> args){
     player.setFoodLevel(20);
@@ -82,7 +73,6 @@ If you'd like to set a permission for this command, that's easy too!
 Just use the following:
 
 ```
-#!java
 @Command(command = "feed", permission = "hello.world.permission")
 ```
 
@@ -91,14 +81,12 @@ Serialization of Bukkit objects is very easy with NetworkUtilities.
 Simply call the following on an object (we'll use a null location, just for the sake of this example):
 
 ```
-#!java
 Location loc = null;
 String locString = LocationSerialization.serializeLocationAsString(loc);
 ```
 To gain the location back from **locString**:
 
 ```
-#!java
 Location newLocation = LocationSerialization.getLocationMeta(locString);
 ```
 Saving Bukkit objects really is this easy!
