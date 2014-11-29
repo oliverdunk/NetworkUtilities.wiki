@@ -46,15 +46,15 @@ this.getServer().getPluginManager().registerEvents
 
 # Commands #
 The NetworkUtilities command system is super easy too! Let's say we want to make a "/feed" command.
-Firstly, we need to create a CommandManager (I recommend one of these per plugin):
+Firstly, we need to get the CommandManager
 
 ```
-CommandManager manager = new CommandManager(this);
+CommandManager manager = NetworkUtilities.getCommandManager();
 ```
-We also need to tell the manager to check our class for commands. Do this with the following:
+We also need to tell the manager to check our object for commands. Do this with the following:
 
 ```
-manager.registerCommands(this.getClass());
+manager.registerCommands(this);
 ```
 You could use any class here. In future, I'd suggest making an individual commands class.
 
@@ -62,18 +62,25 @@ Now, we just need to make the command.
 
 ```
 @Command(command = "feed")
-public static void feed(Player player, List<String> args){
+public void feed(Player player, List<String> args){
     player.setFoodLevel(20);
 }
 ```
 The method name (feed) is completely unfixed. Set it to anything, and the performance of the plugin won't alter.
-For the command to be valid, you'll need the method to be **static**, the arguments **player** and **args** and the @Command annotation. The (command = "feed") section is where the manager looks to find the actual command name.
+For the command to be valid, you'll need the @Command annotation. The (command = "feed") section is where the manager looks to find the actual command name.
 
 If you'd like to set a permission for this command, that's easy too!
 Just use the following:
 
 ```
 @Command(command = "feed", permission = "hello.world.permission")
+```
+
+If you'd like to set a priority for this command, that's also quite easy! (Higher priority methods will be called first)
+Just use the following:
+
+```
+@Command(command = "feed", permission = "hello.world.permission", priority = 2)
 ```
 
 # Serialization #
