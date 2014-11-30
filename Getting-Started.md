@@ -76,11 +76,13 @@ Just use the following:
 @Command(command = "feed", permission = "hello.world.permission")
 ```
 
-If you'd like to set a priority for this command, that's also quite easy! (Higher priority methods will be called first)
+If you'd like to set a priority for this command, that's also quite easy!
+(Higher priority methods will be called first)
 Just use the following:
 
 ```
-@Command(command = "feed", permission = "hello.world.permission", priority = 2)
+@Command
+(command = "feed", permission = "hello.world.permission", priority = 2)
 ```
 
 # Serialization #
