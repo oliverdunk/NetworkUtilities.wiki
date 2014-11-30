@@ -103,5 +103,32 @@ You can use this system with Books, ItemStacks, Inventories and even player stat
 
 *The Serialization system is a fork of the TacoSerialization System*
 
-**That's it for now, you've got a working plugin! Enjoy.**
-If you wish for features to be implemented, please submit a Pull Request.
+# The all new MessageAPI # 
+Messaging has always been clunky, and generally each plugin handles the system a different way. NetworkUtilities version 1.1 implements a new system for the fast development of Messaging systems.
+
+To send a basic message, first, create a message object:
+```
+Message m = new Message(Message.INFO)
+```
+Message.INFO is simply a predefined String, for the prefix.
+You can also use Message.BLANK (equivalent to ""), or your own String.
+Use %m to indicate where the message will appear, and %p to show the recipient's name.
+
+Now, add recipients:
+```
+m.addRecipient(Player)
+```
+Finally, send the message:
+```
+m.send("This is a NetworkUtilities message")
+```
+What makes the Messaging system unique is the ability to add MessageDisplay enums.
+The following are valid enum states:
+ACTIONBAR,
+TITLE,
+SUBTITLE,
+and CHAT.
+Following this system, you can very easily craft TITLE's, SUBTITLE's and ACTIONBAR messages without ever touching Minecraft packets.
+
+# Game API #
+Network Utilities version 1.1+ contains a Game framework aimed at simplifying the development of all games. The system is not currently tested or fixed, so if you cannot work it out without a Wiki explanation, I recommend you do not use it until it's finished. 
