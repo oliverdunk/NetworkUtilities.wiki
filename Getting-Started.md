@@ -1,5 +1,5 @@
-**Note: ** For obvious reasons, the plugin NetworkUtilities must be running on your server for this to work.
-                As a result, you do not need to compile your plugin with NU included. This will break Bukkit!
+**Note:** For obvious reasons, the plugin NetworkUtilities must be running on your server for this to work.
+          As a result, you do not need to compile your plugin with NU included. This will break Bukkit!
 
 # Making a Network Utilities Plugin #
 To begin your plugin, setup a basic Bukkit project. Ensure your Main class extends JavaPlugin and Bukkit is in your classpath. Also, don't  forget your onEnable method.
