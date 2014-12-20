@@ -1,1 +1,2 @@
-# Explaining the GameAPI # 
+# Explaining the GameAPI #
+**NetworkUtilities ** has a great, build in framework for the development of reliable, fast and modern games. These include automatic logging to Hastebin, debugging and custom events for ease of use.
