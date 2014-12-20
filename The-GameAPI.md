@@ -5,7 +5,7 @@
 All games require a custom class, which extends Game. You'll notice how your IDE automatically implements the **getName()**, **getRawName()**, **getAllStates()** and **getLobbyLocation()** methods. These are required by NetworkUtilities to run a game smoothly.
 
 What are they?
-- getName() - The name displayed to users using commands to display a game's name
-- getRawName() - This name is used for debugging and in output log files
-- getAllStates() - returns a list of GameState extending classes (we'll explain this more later)
-- getLobbyLocation() - quite literally, returns the location for the games lobby. _null _is supported too.
+- **getName()** - The name displayed to users using commands to display a game's name
+- **getRawName()** - This name is used for debugging and in output log files
+- **getAllStates()** - returns a list of GameState extending classes (we'll explain this more later)
+- **getLobbyLocation()** - quite literally, returns the location for the games lobby. _null _is supported too.
