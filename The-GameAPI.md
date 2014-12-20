@@ -9,3 +9,8 @@ What are they?
 - **getRawName()** - This name is used for debugging and in output log files
 - **getAllStates()** - returns a list of GameState extending classes (we'll explain this more later)
 - **getLobbyLocation()** - quite literally, returns the location for the games lobby. _null _is supported too.
+
+# GameState's
+Every NetworkUtilities game instance is in a state at all times. Upon initialization, this is null. NetworkUtilities will attempt to set this to the state first in your list specified in **getAllStates()** one second after class creation.
+
+ We won't explain GameState's, as they are quite easy to understand once you extend them on a class and see what is implemented. Just note, you can use **(un)registerListener(this)** if you want to use events, and **gameInstance.nextState()** to go to the next state. Take a look at the IdleGameState for a basic example of usage. 
