@@ -2,7 +2,9 @@
           As a result, you do not need to compile your plugin with NU included. This will break Bukkit!
 
 # Making a Network Utilities Plugin #
-To begin your plugin, setup a basic Bukkit project. Ensure your Main class extends JavaPlugin and Bukkit is in your classpath. Also, don't  forget your onEnable method.
+To begin your plugin, setup a basic Bukkit project. Ensure your Main class extends JavaPlugin and Bukkit is in your classpath. 
+Remember to "depend: [NetworkUtilities]" in your plugin.yml
+Also, don't  forget your onEnable method.
 It'll look a little bit like this:
 
 ```
