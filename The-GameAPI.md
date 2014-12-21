@@ -15,6 +15,8 @@ Every NetworkUtilities game instance is in a state at all times. Upon initializa
 
  We won't explain GameState's, as they are quite easy to understand once you extend them on a class and see what is implemented. Just note, you can use **(un)registerListener(this)** if you want to use events, and **gameInstance.nextState()** to go to the next state. Take a look at the IdleGameState for a basic example of usage. 
 
+ Also, make sure you return true generally in your onStateBegin(). If you don't, the state won't be changed. Returning false in your first state will cause nullPointerExceptions, since you will be referring to a false state.
+
 # Events
 To add/remove players or spectators, you can use addSpectator, addPlayer, removePlayer and removeSpectator. Several events are triggered by these. There are also other events:
 - GameSwitchStateEvent
