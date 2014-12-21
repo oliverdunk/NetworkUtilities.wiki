@@ -132,5 +132,5 @@ SUBTITLE,
 and CHAT.
 Following this system, you can very easily craft TITLE's, SUBTITLE's and ACTIONBAR messages without ever touching Minecraft packets.
 
-# Game API #
-Network Utilities version 1.1+ contains a Game framework aimed at simplifying the development of all games. The system is not currently tested or fixed, so if you cannot work it out without a Wiki explanation, I recommend you do not use it until it's finished. 
+# Game API
+Click on the sidebar to the right to see more about the GameAPI. It's amazing!
