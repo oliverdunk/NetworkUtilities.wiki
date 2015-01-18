@@ -25,27 +25,6 @@ NetworkUtilities.log("YOUR MESSAGE");
 ```
 This will output the message specified to the console via the library.
 
-# PermissionSets #
-A big part of NetworkUtilities is the PermissionSet system. This is a set of child classes that extend the PermissionSet class. We'll use the pre-packaged sets here, but you can easily create your own by extending PermissionSet and implementing the required methods.
-
-Let's create a StringPermissionSet (just like .hasPermission()), that will only allow players with a permission node access:
-
-```
-PermissionSet set = new StringPermissionSet("your.permission.here");
-
-```
-Then, let's register an event with this. This means only players with "your.permission.here" can be part of the event without it being cancelled.
-
-```
-this.getServer().getPluginManager().registerEvents(new BlockBreakHandler(set), this);
-
-```
-You can also easily change the EventPriority just like in Bukkit:
-```
-this.getServer().getPluginManager().registerEvents
-(new BlockBreakHandler(set, EventPriority.NORMAL), this);
-```
-
 # Commands #
 The NetworkUtilities command system is super easy too! Let's say we want to make a "/feed" command.
 Firstly, we need to get the CommandManager
@@ -63,7 +42,7 @@ You could use any class here. In future, I'd suggest making an individual comman
 Now, we just need to make the command.
 
 ```
-@Command(command = "feed")
+@Command(label= "feed")
 public void feed(Player player, List<String> args){
     player.setFoodLevel(20);
 }
