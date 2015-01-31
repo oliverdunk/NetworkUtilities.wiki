@@ -64,6 +64,8 @@ Just use the following:
 ```
 @Command(label = "feed", permission = "hello.world.permission", priority = 2)
 ```
+Aliases are very simple to add. Just call:
+`manager.addAlias("newcommand", "oldcommand");`
 
 # Serialization #
 Serialization of Bukkit objects is very easy with NetworkUtilities.
