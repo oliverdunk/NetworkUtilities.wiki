@@ -54,7 +54,7 @@ If you'd like to set a permission for this command, that's easy too!
 Just use the following:
 
 ```
-@Command(command = "feed", permission = "hello.world.permission")
+@Command(label = "feed", permission = "hello.world.permission")
 ```
 
 If you'd like to set a priority for this command, that's also quite easy!
@@ -62,8 +62,7 @@ If you'd like to set a priority for this command, that's also quite easy!
 Just use the following:
 
 ```
-@Command
-(command = "feed", permission = "hello.world.permission", priority = 2)
+@Command(label = "feed", permission = "hello.world.permission", priority = 2)
 ```
 
 # Serialization #
