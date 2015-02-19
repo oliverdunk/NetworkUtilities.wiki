@@ -1,4 +1,19 @@
-# 1.3-SNAPSHOT (MERGED WITH MASTER FOR BUG FIXES)
+# 1.3-RELEASE
+
+**Changes and Additions**
+* Added support for Travis CI server for build status
+* Now works with 1.7 Java, by downgrading the used libraries in CommandManager
+* Inventory GUI API, for creating simple interfaces for users
+* CommandManager command argument renamed to label to follow Bukkit conventions
+
+**Bug Fixes**
+* CommandManager no longer tries to alter a fixed size ArrayList
+* Added a system for checking if a player is in a team in the TeamExtension class
+* Fixed pom.xml so that it actually builds
+* Removed junk, and deprecated methods
+
+
+# 1.3-SNAPSHOT
 
 **Changes and Additions**
 * Code updated to follow Google's Java Style
