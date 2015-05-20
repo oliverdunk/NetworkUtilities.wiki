@@ -114,3 +114,5 @@ Following this system, you can very easily craft TITLE's, SUBTITLE's and ACTIONB
 
 # Game API
 Click on the sidebar to the right to see more about the GameAPI. It's amazing!
+
+https://github.com/olivervscreeper/NetworkUtilities/wiki/The-GameAPI
