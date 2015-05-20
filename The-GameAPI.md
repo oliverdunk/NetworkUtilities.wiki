@@ -41,19 +41,19 @@ NetworkUtilities aims to be a flexible library, and so we made the decision that
 
 **Example Code:**
 
-public class Game {
+`public class Game {`
 
-	public static NULogger logger;
-	public static Message prefixedMessage;
-	public static GameClass game;
-        public static String prefix = "Default Prefix";
+	`public static NULogger logger;`
+	`public static Message prefixedMessage;`
+	`public static GameClass game;`
+        `public static String prefix = "Default Prefix";`
 
-	public static void onEnable() {
-        prefixedMessage = new Message(prefix + " %m");
+	`public static void onEnable() {`
+        `prefixedMessage = new Message(prefix + " %m");`
 
-        game = new GameClass(new NULogger(true));
+        `game = new GameClass(new NULogger(true));`
 
-        logger = new NULogger(true);
-        logger.log("Core", "Core initialized, loading Game");
-	}
-}
+        `logger = new NULogger(true);`
+        `logger.log("Core", "Core initialized, loading Game");`
+	`}`
+`}`
