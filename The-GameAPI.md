@@ -40,8 +40,8 @@ NetworkUtilities aims to be a flexible library, and so we made the decision that
 **Bonus Feature:** I'm personally quite proud of this one! Calling **getLogger().getLog()** returns a HasteBin URL with a full log of the game!
 
 **Example Code:**
-
-````public class Game {
+````
+public class Game {
 	public static NULogger logger;
 	public static Message prefixedMessage = new Message(Message.INFO);
 	public static GameClass game;
@@ -51,4 +51,5 @@ NetworkUtilities aims to be a flexible library, and so we made the decision that
             logger = new NULogger(true);
             logger.log("Core", "Core initialized, loading Game");
 	}
-}````
+}
+````
