@@ -41,14 +41,14 @@ NetworkUtilities aims to be a flexible library, and so we made the decision that
 
 **Example Code:**
 
-`public class Game {`
-	`public static NULogger logger;`
-	`public static Message prefixedMessage = new Message(Message.INFO);`
-	`public static GameClass game;`
+````public class Game {
+	public static NULogger logger;
+	public static Message prefixedMessage = new Message(Message.INFO);
+	public static GameClass game;
 
-	`public static void onEnable() {`
-            `game = new GameClass(new NULogger(true));`
-            `logger = new NULogger(true);`
-            `logger.log("Core", "Core initialized, loading Game");`
-	`}`
-`}`
+	public static void onEnable() {
+            game = new GameClass(new NULogger(true));
+            logger = new NULogger(true);
+            logger.log("Core", "Core initialized, loading Game");
+	}
+}````
