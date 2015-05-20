@@ -31,3 +31,22 @@ NetworkUtilities aims to be a flexible library, and so we made the decision that
  Currently, TeamExtension is the only extension and this has it's own self explanatory methods.
 
 **Bonus Feature:** I'm personally quite proud of this one! Calling **getLogger().getLog()** returns a HasteBin URL with a full log of the game!
+
+**Example Code:**
+
+public class Game {
+
+	public static NULogger logger;
+	public static Message prefixedMessage;
+	public static GameClass game;
+        public static String prefix = "Default Prefix";
+
+	public static void onEnable() {
+        prefixedMessage = new Message(prefix + " %m");
+
+        game = new GameClass(new NULogger(true));
+
+        logger = new NULogger(true);
+        logger.log("Core", "Core initialized, loading Game");
+	}
+}
