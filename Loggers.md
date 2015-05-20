@@ -1,8 +1,9 @@
 # **How to use Loggers**
-First of all you need to setup the loggers.
+To begin, a logger must be defined as a variable. You can't assign it to a reference yet, as it requires Bukkit methods which are not available upon class load.
 
-In your main class put this at the top `public static NULogger logger;`
+Do this with the following: `public static NULogger logger;`
 
-And then in your onEnable() you can put `logger = new NULogger(true);` to initialize the Logger.
+Then, use the following code in your onEnable() method to create the logger: `logger = new NULogger(true);` to initialize the Logger. The boolean value taken as an argument specifies your output preference - true outputs Bukkit version information, while false creates a blank logger.
 
-And there you are you can now start to use your logger you simply just do `Main.logger.log("NameOfLogEvent", "MessageToLog");`
+To log to the file, use: `Main.logger.log("NameOfLogEvent", "MessageToLog");`
+The getLog() method allows you to upload the log to a HasteBin file using the PasteUtils class - try it out!
