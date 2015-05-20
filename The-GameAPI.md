@@ -24,6 +24,13 @@ To add/remove players or spectators, you can use `MainClass.game.addSpectator(pl
 - PlayerStartSpectatingEvent
 - PlayerStopSpectatingEvent
 
+## Example Code:
+`   @EventHandler
+    public static void playerDeath(PlayerDeathInArenaEvent e) {
+        Player p = e.getPlayer();
+        e.setCancelled(true);
+    }`
+
  Luckily, you can listen to these just like Bukkit events using @EventHandler in a registered Listener class.
 
 # And to finish... Extensions
