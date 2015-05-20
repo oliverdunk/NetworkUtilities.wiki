@@ -16,7 +16,7 @@ Every NetworkUtilities game instance is in a state at all times. Upon initializa
  Also, make sure you return true generally in your onStateBegin(). If you don't, the state won't be changed. Returning false in your first state will cause nullPointerExceptions, since you will be referring to a false state.
 
 # Events
-To add/remove players or spectators, you can use `Main.addSpectator(player);`, `Main.addPlayer(player);`, `Main.removePlayer(player);` and `Main.removeSpectator(player);`. Several events are triggered by these. There are also other events:
+To add/remove players or spectators, you can use `MainClass.game.addSpectator(player);`, `MainClass.game.addPlayer(player);`, `MainClass.game.removePlayer(player);` and `MainClass.game.removeSpectator(player);`. Several events are triggered by these. There are also other events:
 - GameSwitchStateEvent
 - PlayerDeathInArenaEvent
 - PlayerJoinGameEvent
