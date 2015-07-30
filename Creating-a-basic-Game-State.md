@@ -1,6 +1,4 @@
-_Note: this tutorial assumes you have a basic knowledge of Spigot plugins & Java_
-
-In your game class, make sure you have the following method
+In your game class, include the following:
 
 	List<GameState> states = new ArrayList<GameState>(); //Array of game states
 	
@@ -9,56 +7,42 @@ In your game class, make sure you have the following method
 		return states; //Return the game states
 	}
 
-Create a new class, for this tutorial name it 'PreGameState.class', then add the following line to getAllStates()
+This creates a list, which will contain all of your GameState instances, as well as a method which NetworkUtilities can use to get them. 
+
+Create a new class (we'll call it 'PreGameState.class'), and implement it using the following line under the super constructor in the constructor of your class.
 
 		states.add(new PreGameState(this));
 
-This will add the game state class to the array of game states.
+While you could add it in the getAllStates() method, this would cause memory leaks due to a large number of class creations on the method call. You only want to make each state once (you can add reset methods to states if you need to reset them after a game).
 
-	@Override
-	public List<GameState> getAllStates() {
-		states.add(new PreGameState(this);
-		return states;
+Now let's get in to the game state class. Use the following constructor:
+
+	public PreGameState(Game game) {
+		super(game, "name", ChatColor.GREEN + "DisplayName");
 	}
 
-
-Now let's get in to the game state class. Make sure you have the following in your class:
-
-
-	public PreGameState(Game game, String name, String displayName) {
-		super(game, name, displayName);
-		// TODO Auto-generated constructor stub
-	}
+The first argument is passed in through the constructor, and is an instance of your current game. The second is the internal name, used for logging, and the final argument a display name to be used in chat messages.
 
 	@Override
 	public boolean onStateBegin() {
-		// TODO Auto-generated method stub
-		return false;
+		return true;
 	}
 
 	@Override
 	public boolean onStateEnd() {
-		// TODO Auto-generated method stub
-		return false;
+		return true;
 	}
+
+Generally, you should always return true in these methods. Returning false in onStateBegin() stops a game entering the state, and returning false in onStateEnd() prevents the state from being left.
 
 	@Override
 	public void tick() {
-		// TODO Auto-generated method stub
-		
+				
 	}
 
-These are the default methods for a game state. onStateBegin() fires when the state starts, and onStateEnd() fires when it switches to the next state. tick() runs every second.
+These are the default methods for a game state. onStateBegin() fires when the state starts, and onStateEnd() fires when it switches to the next state. The tick() method runs once per second.
 
-Next, change public PreGameState() to this:
-
-	public PreGameState(Game game){
-		super(game, "PreGameState", "PreGameState");
-	}
-
-This names the state for debugging purposes (super).
-
-Something I think is a good idea is to add this to your onStateBegin() and onStateEnd() methods:
+You can also dynamically register and unregister listeners anywhere within your GameState class.
 
 	@Override
 	public boolean onStateBegin() {
@@ -72,7 +56,7 @@ Something I think is a good idea is to add this to your onStateBegin() and onSta
 		return true;
 	}
 
-This makes it possible to add event handlers to your state. Make sure your class implements Listener. Some basic things for a pre-game state ('lobby' state) are:
+This makes it possible to add event handlers to your state. For example, you could include the following in your lobby state - make sure your class implements listener too, or Bukkit cannot handle it.
 
 	@EventHandler
 	public void onFood(FoodLevelChangeEvent e){
@@ -104,28 +88,26 @@ This makes it possible to add event handlers to your state. Make sure your class
 		e.setCancelled(true);
 	}
 
-This makes sure that the player does not:
-* Take damage
-* Drop items
-* Pick up items
-* Break blocks
+This prevents players from:
+* Taking damage
+* Dropping items
+* Picking up items
+* Breaking blocks
 
-It also makes sure the weather in the lobby doesn't change.
+It also disables any change in the weather.
 
-And now, add whatever you need to in the tick() method. For something like a countdown, make an int at the start of the class like so:
+Finally, add whatever you need to in the tick() method. For something like a countdown, make an int in the class like so:
 
 	private int lobbyTimer = 60;
 
-Then at the very beginning of tick() do:
+Now in your tick() method, decrement the value:
 
 		lobbyTimer--;
-
-So 60 = 60 seconds. 
 
 Calling 
 
 	gameInstance.nextState();
 
-will advance the game to the next game state in the array.
+will advance the game to the next game state in the array (You can do this in your tick() method when the lobbyTimer has reached a value of less than one - don't require it to equal to zero, as if an onStateStart() or onStateEnd() method returns false your method call will be ignored.
 
 _If you want to request me to write something, feel free to message me, either here or on Twitter: @gmemstr_
